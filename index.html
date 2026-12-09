@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panier D'Or — Restorant</title>
+  <meta name="description" content="Panier D'Or — restorant elegant me mëngjese, drekë, darkë dhe koktej. Eleganca takon shijen.">
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    GJUHËT / LANGUAGES
+    Tekstet janë në script.js (objekti "translations", sq = shqip, en = anglisht).
+    Çdo element me data-i18n="çelësi" merr tekstin nga aty.
+  -->
+
+  <!-- ============ NAVIGIMI ============ -->
+  <header class="nav" id="nav">
+    <a href="#kreu" class="nav__brand" aria-label="Panier D'Or">
+      <img src="img/logo.png" alt="Panier D'Or">
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#rreth-nesh" data-i18n="nav.about">Rreth nesh</a>
+      <a href="#ambienti" data-i18n="nav.ambience">Ambienti</a>
+      <a href="#kuzhina" data-i18n="nav.kitchen">Kuzhina</a>
+      <a href="#menyja" data-i18n="nav.menu">Menyja</a>
+      <a href="#vendndodhja" data-i18n="nav.location">Vendndodhja</a>
+    </nav>
+    <div class="nav__right">
+      <div class="lang" role="group" aria-label="Gjuha / Language">
+        <button class="lang__btn is-active" data-lang="sq" aria-pressed="true">SQ</button>
+        <span class="lang__sep">/</span>
+        <button class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="#vendndodhja" class="btn btn--small nav__cta" data-i18n="nav.cta">Na vizitoni</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ KREU / HERO ============ -->
+  <section class="hero" id="kreu">
+    <video class="hero__video" autoplay muted loop playsinline poster="img/interior-3.jpg">
+      <source src="img/video-1.mp4" type="video/mp4">
+    </video>
+    <div class="hero__overlay"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="hero__content">
+      <img src="img/logo.png" alt="Panier D'Or" class="hero__logo reveal">
+      <p class="eyebrow reveal" data-i18n="hero.eyebrow">Restorant · Kafe · Koktej</p>
+      <h1 class="hero__title reveal" data-i18n-html="hero.title">Shija e artë<br><em>e çdo momenti</em></h1>
+      <div class="hero__actions reveal">
+        <a href="#menyja" class="btn" data-i18n="hero.btnMenu">Shiko menynë</a>
+        <a href="#vendndodhja" class="btn btn--ghost" data-i18n="hero.btnFind">Na gjeni</a>
+      </div>
+    </div>
+    <a href="#rreth-nesh" class="hero__scroll" aria-label="Scroll"><span></span></a>
+  </section>
+
+  <!-- ============ RRETH NESH ============ -->
+  <section class="about section" id="rreth-nesh">
+    <div class="container about__grid">
+      <div class="about__text">
+        <p class="eyebrow reveal" data-i18n="about.eyebrow">Mirë se vini</p>
+        <h2 class="section__title reveal" data-i18n-html="about.title">Ku eleganca<br>takon <em>shijen</em></h2>
+        <p class="reveal" data-i18n="about.p1">
+          Panier D'Or është një vend ku çdo vizitë kthehet në një përvojë të veçantë.
+          Nga mëngjeset e pasura e deri te darkat e ngrohta, çdo pjatë përgatitet me kujdes,
+          me përbërës të freskët dhe me pasion për detajin.
+        </p>
+        <p class="reveal" data-i18n="about.p2">
+          Në një ambient të ngrohtë e modern, ju mirëpresim për një kafe në mëngjes,
+          një drekë me miqtë apo një darkë të paharrueshme me një gotë verë të zgjedhur.
+        </p>
+        <div class="features reveal">
+          <div class="feature">
+            <span class="feature__num">01</span>
+            <h3 data-i18n="about.f1t">Mëngjes</h3>
+            <p data-i18n="about.f1p">Pjata të bollshme për të nisur ditën bukur.</p>
+          </div>
+          <div class="feature">
+            <span class="feature__num">02</span>
+            <h3 data-i18n="about.f2t">Drekë &amp; Darkë</h3>
+            <p data-i18n="about.f2p">Mish, peshk dhe pasta të përgatitura me mjeshtëri.</p>
+          </div>
+          <div class="feature">
+            <span class="feature__num">03</span>
+            <h3 data-i18n="about.f3t">Koktej &amp; Verëra</h3>
+            <p data-i18n="about.f3p">Koktej të veçantë dhe verëra të përzgjedhura.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about__images">
+        <figure class="about__img about__img--main reveal"><img src="img/interior-2.jpg" alt="Panier D'Or" loading="lazy"></figure>
+        <figure class="about__img about__img--small reveal"><img src="img/steak.jpg" alt="Steak" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AMBIENTI ============ -->
+  <section class="ambience section section--dark" id="ambienti">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-i18n="amb.eyebrow">Ambienti</p>
+        <h2 class="section__title reveal" data-i18n-html="amb.title">Një hapësirë e ngrohtë<br>dhe <em>elegante</em></h2>
+      </div>
+      <div class="ambience__grid">
+        <figure class="g-item g-item--ext reveal"><img src="img/exterior.jpg" alt="Panier D'Or" loading="lazy"></figure>
+        <figure class="g-item g-item--a reveal"><img src="img/interior-1.jpg" alt="Panier D'Or" loading="lazy"></figure>
+        <figure class="g-item g-item--b reveal"><img src="img/interior-3.jpg" alt="Panier D'Or" loading="lazy"></figure>
+        <figure class="g-item g-item--c reveal"><img src="img/interior-4.jpg" alt="Panier D'Or" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KUZHINA ============ -->
+  <section class="kitchen section" id="kuzhina">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-i18n="kit.eyebrow">Kuzhina</p>
+        <h2 class="section__title reveal" data-i18n-html="kit.title">Nga kuzhina <em>jonë</em></h2>
+        <p class="section__lead reveal" data-i18n="kit.lead">Pjata që flasin vetë — të përgatitura me dashuri dhe të servirura me stil.</p>
+      </div>
+      <div class="masonry">
+        <figure class="m-item reveal"><img src="img/tomahawk.jpg" alt="Tomahawk" loading="lazy"><figcaption data-i18n="kit.c1">Tomahawk</figcaption></figure>
+        <figure class="m-item reveal"><img src="img/breakfast-2.jpg" alt="" loading="lazy"><figcaption data-i18n="kit.c2">Mëngjesi</figcaption></figure>
+        <figure class="m-item reveal"><img src="img/cocktail-1.jpg" alt="" loading="lazy"><figcaption data-i18n="kit.c3">Koktej</figcaption></figure>
+        <figure class="m-item reveal"><img src="img/pasta.jpg" alt="" loading="lazy"><figcaption data-i18n="kit.c4">Pasta</figcaption></figure>
+        <figure class="m-item reveal"><img src="img/seafood.jpg" alt="" loading="lazy"><figcaption data-i18n="kit.c5">Fruta deti</figcaption></figure>
+        <figure class="m-item reveal"><img src="img/bruschetta.jpg" alt="Bruschetta" loading="lazy"><figcaption data-i18n="kit.c6">Bruschetta</figcaption></figure>
+        <figure class="m-item reveal"><img src="img/fish-salad.jpg" alt="" loading="lazy"><figcaption data-i18n="kit.c7">Peshk &amp; sallatë</figcaption></figure>
+        <figure class="m-item reveal"><img src="img/table-spread.jpg" alt="" loading="lazy"><figcaption data-i18n="kit.c8">Për ta ndarë</figcaption></figure>
+        <figure class="m-item reveal"><img src="img/cocktail-2.jpg" alt="" loading="lazy"><figcaption data-i18n="kit.c9">Mbrëmje në tarracë</figcaption></figure>
+        <figure class="m-item reveal"><img src="img/breakfast-1.jpg" alt="" loading="lazy"><figcaption data-i18n="kit.c10">Meze</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIDEO ============ -->
+  <section class="videos section section--dark" id="video">
+    <div class="container videos__grid">
+      <div class="videos__text">
+        <p class="eyebrow reveal" data-i18n="vid.eyebrow">Përjetoni</p>
+        <h2 class="section__title reveal" data-i18n-html="vid.title">Panier D'Or<br><em>nga afër</em></h2>
+        <p class="reveal" data-i18n="vid.p">Hidhni një sy brenda botës sonë — atmosfera, pjatat dhe momentet që e bëjnë çdo vizitë të veçantë.</p>
+        <p class="videos__hint reveal" data-i18n="vid.hint">Prekni videon për ta dëgjuar me zë.</p>
+      </div>
+      <div class="video-card reveal">
+        <video src="img/video-1.mp4" muted loop playsinline preload="metadata" poster="img/interior-4.jpg"></video>
+        <span class="video-card__sound" aria-hidden="true">🔇</span>
+      </div>
+      <div class="video-card video-card--offset reveal">
+        <video src="img/video-2.mp4" muted loop playsinline preload="metadata" poster="img/steak.jpg"></video>
+        <span class="video-card__sound" aria-hidden="true">🔇</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENYJA ============
+       Menyja do të shtohet më vonë.
+       Për të shtuar artikuj, zëvendësoni bllokun "menu__soon" brenda çdo paneli me:
+         <div class="menu-item">
+           <div class="menu-item__row"><h4>Emri i pjatës</h4><span class="menu-item__dots"></span><span class="menu-item__price">0.00 €</span></div>
+           <p>Përshkrimi i shkurtër i pjatës</p>
+         </div>
+  -->
+  <section class="menu section" id="menyja">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-i18n="menu.eyebrow">Menyja</p>
+        <h2 class="section__title reveal" data-i18n-html="menu.title">Menyja <em>jonë</em></h2>
+      </div>
+
+      <div class="menu__tabs reveal" role="tablist">
+        <button class="menu__tab is-active" data-tab="mengjesi" role="tab" data-i18n="menu.t1">Mëngjesi</button>
+        <button class="menu__tab" data-tab="antipasta" role="tab" data-i18n="menu.t2">Antipasta</button>
+        <button class="menu__tab" data-tab="kryesore" role="tab" data-i18n="menu.t3">Pjatat kryesore</button>
+        <button class="menu__tab" data-tab="embelsirat" role="tab" data-i18n="menu.t4">Ëmbëlsirat</button>
+        <button class="menu__tab" data-tab="pijet" role="tab" data-i18n="menu.t5">Pijet &amp; Koktejet</button>
+      </div>
+
+      <div class="menu__panels reveal">
+        <div class="menu__panel is-active" data-panel="mengjesi">
+          <div class="menu__soon"><img src="img/logo.png" alt="" aria-hidden="true"><h3 data-i18n="menu.soon">Së shpejti</h3><p data-i18n="menu.soonP">Menyja e plotë po përgatitet me kujdes dhe do të publikohet këtu së shpejti.</p></div>
+        </div>
+        <div class="menu__panel" data-panel="antipasta">
+          <div class="menu__soon"><img src="img/logo.png" alt="" aria-hidden="true"><h3 data-i18n="menu.soon">Së shpejti</h3><p data-i18n="menu.soonP">Menyja e plotë po përgatitet me kujdes dhe do të publikohet këtu së shpejti.</p></div>
+        </div>
+        <div class="menu__panel" data-panel="kryesore">
+          <div class="menu__soon"><img src="img/logo.png" alt="" aria-hidden="true"><h3 data-i18n="menu.soon">Së shpejti</h3><p data-i18n="menu.soonP">Menyja e plotë po përgatitet me kujdes dhe do të publikohet këtu së shpejti.</p></div>
+        </div>
+        <div class="menu__panel" data-panel="embelsirat">
+          <div class="menu__soon"><img src="img/logo.png" alt="" aria-hidden="true"><h3 data-i18n="menu.soon">Së shpejti</h3><p data-i18n="menu.soonP">Menyja e plotë po përgatitet me kujdes dhe do të publikohet këtu së shpejti.</p></div>
+        </div>
+        <div class="menu__panel" data-panel="pijet">
+          <div class="menu__soon"><img src="img/logo.png" alt="" aria-hidden="true"><h3 data-i18n="menu.soon">Së shpejti</h3><p data-i18n="menu.soonP">Menyja e plotë po përgatitet me kujdes dhe do të publikohet këtu së shpejti.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VENDNDODHJA ============
+       PËR TË NDRYSHUAR VENDNDODHJEN: zëvendësoni "Panier+D'Or" në dy linqet më poshtë
+       (iframe src dhe butoni "Merr udhëzimet") me adresën e saktë,
+       p.sh. "Rruga+Nënë+Tereza+10,+Prishtinë". Gjithashtu përditësoni tekstin e adresës.
+  -->
+  <section class="location section section--dark" id="vendndodhja">
+    <div class="container location__grid">
+      <div class="location__info">
+        <p class="eyebrow reveal" data-i18n="loc.eyebrow">Vendndodhja</p>
+        <h2 class="section__title reveal" data-i18n-html="loc.title">Na <em>vizitoni</em></h2>
+        <div class="info-block reveal">
+          <h4 data-i18n="loc.addr">Adresa</h4>
+          <p id="address">Panier D'Or</p>
+        </div>
+        <div class="info-block reveal">
+          <h4 data-i18n="loc.res">Rezervime</h4>
+          <p data-i18n="loc.resP">Ju mirëpresim çdo ditë — për rezervime na kontaktoni ose na vizitoni drejtpërdrejt.</p>
+        </div>
+        <a class="btn reveal" target="_blank" rel="noopener" data-i18n="loc.btn"
+           href="https://www.google.com/maps/search/?api=1&query=Panier+D'Or">Merr udhëzimet</a>
+      </div>
+      <div class="location__map reveal">
+        <iframe title="Map — Panier D'Or"
+          src="https://maps.google.com/maps?q=Panier+D'Or&z=16&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FUNDI ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img src="img/logo.png" alt="Panier D'Or" class="footer__logo">
+      <nav class="footer__links">
+        <a href="#rreth-nesh" data-i18n="nav.about">Rreth nesh</a>
+        <a href="#ambienti" data-i18n="nav.ambience">Ambienti</a>
+        <a href="#kuzhina" data-i18n="nav.kitchen">Kuzhina</a>
+        <a href="#menyja" data-i18n="nav.menu">Menyja</a>
+        <a href="#vendndodhja" data-i18n="nav.location">Vendndodhja</a>
+      </nav>
+      <p class="footer__copy">© <span id="year">2026</span> Panier D'Or. <span data-i18n="footer.rights">Të gjitha të drejtat e rezervuara.</span></p>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" aria-label="Close">&times;</button>
+    <button class="lightbox__nav lightbox__prev" aria-label="Previous">&#8249;</button>
+    <img src="" alt="">
+    <button class="lightbox__nav lightbox__next" aria-label="Next">&#8250;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
