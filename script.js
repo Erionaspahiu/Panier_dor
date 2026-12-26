@@ -57,13 +57,6 @@ cards.forEach(card => {
   });
 });
 
-// Menu tabs
-const tabs = document.querySelectorAll('.menu__tab');
-const panels = document.querySelectorAll('.menu__panel');
-tabs.forEach(tab => tab.addEventListener('click', () => {
-  tabs.forEach(t => t.classList.toggle('is-active', t === tab));
-  panels.forEach(p => p.classList.toggle('is-active', p.dataset.panel === tab.dataset.tab));
-}));
 
 // Lightbox
 const lb = document.getElementById('lightbox');
@@ -176,6 +169,7 @@ function setLang(lang) {
     b.classList.toggle('is-active', on);
     b.setAttribute('aria-pressed', on);
   });
+  renderMenu(lang);
   try { localStorage.setItem('panier-lang', lang); } catch (e) {}
 }
 document.querySelectorAll('.lang__btn').forEach(b =>
@@ -183,4 +177,238 @@ document.querySelectorAll('.lang__btn').forEach(b =>
 );
 let savedLang = 'sq';
 try { savedLang = localStorage.getItem('panier-lang') || 'sq'; } catch (e) {}
-if (savedLang !== 'sq') setLang(savedLang);
+
+// ===================== MENU / MENYJA =====================
+// Each dish: [name SQ, name EN, price, description SQ, description EN]
+// To change a price, just edit the number. To add a dish, copy one line.
+const menuData = [
+  {
+    id: 'mengjesi', label: { sq: 'Mëngjesi', en: 'Breakfast' },
+    groups: [
+      {
+        title: { sq: 'Mëngjesi', en: 'Breakfast' },
+        note: { sq: 'Mëngjesi servohet nga ora 08:00 deri në 11:00', en: 'Breakfast is served from 08:00 to 11:00' },
+        items: [
+          ["Mëngjesi PANIER D'Or", "PANIER D'Or Breakfast", 11.00, 'Për dy persona', 'For two people'],
+          ['Omlet', 'Omelette', 4.00],
+          ['Omlet me përshutë', 'Omelette with prosciutto', 5.00],
+          ['Llokuma', 'Llokuma (fried dough)', 4.00],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sallata', label: { sq: 'Supë & Sallata', en: 'Soups & Salads' },
+    groups: [
+      {
+        title: { sq: 'Supë', en: 'Soups' },
+        items: [
+          ['Supë domate', 'Tomato soup', 2.50],
+          ['Supë peshku', 'Fish soup', 4.00],
+          ['Supë shtëpie', 'House soup', 2.50],
+        ],
+      },
+      {
+        title: { sq: 'Sallata', en: 'Salads' },
+        items: [
+          ["Sallatë PANIER D'Or", "PANIER D'Or Salad", 6.50],
+          ['Sallatë burrata', 'Burrata salad', 6.00],
+          ['Sallatë mix', 'Mixed salad', 5.50,
+            'Tranguj, domate, qepë, ullinj, parmezan, sallatë e gjelbër, kubeta, djathë, salcë',
+            'Cucumber, tomato, onion, olives, parmesan, greens, croutons, cheese, dressing'],
+          ['Sallatë mozzarella', 'Mozzarella salad', 5.00,
+            'Domate, sallatë e gjelbër, mozzarella, balsamiko',
+            'Tomato, greens, mozzarella, balsamic'],
+          ['Sallatë Cezar', 'Caesar salad', 6.00,
+            'Mish i bardhë, kubeta, salcë Cezar', 'Chicken, croutons, Caesar dressing'],
+          ['Sallatë greke', 'Greek salad', 5.50,
+            'Domate, qepë, tranguj, djathë, ullinj', 'Tomato, onion, cucumber, cheese, olives'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'antipasta', label: { sq: 'Antipasta', en: 'Starters' },
+    groups: [
+      {
+        title: { sq: 'Antipasta të ftohta', en: 'Cold starters' },
+        items: [
+          ['Midhje (porcion)', 'Mussels (portion)', 8.00],
+          ['Carpaccio ton', 'Tuna carpaccio', 6.50],
+          ['Carpaccio viçi', 'Beef carpaccio', 6.50],
+          ["Bruschetta PANIER D'Or", "PANIER D'Or Bruschetta", 4.00],
+          ['Crudo mix', 'Mixed crudo', 10.00],
+          ['Kërpudha të fërguara', 'Fried mushrooms', 4.00],
+          ['Meze e ftohtë', 'Cold mezze platter', 10.00],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'pasta', label: { sq: 'Pasta & Rizoto', en: 'Pasta & Risotto' },
+    groups: [
+      {
+        title: { sq: 'Pasta', en: 'Pasta' },
+        items: [
+          ['Makarona Bolognese', 'Penne Bolognese', 5.00],
+          ['Makarona Arrabbiata', 'Penne Arrabbiata', 5.00],
+          ['Makarona me karkaleca', 'Penne with shrimp', 9.00],
+          ["Makarona PANIER D'Or", "PANIER D'Or Penne", 6.00],
+          ['Makarona në furrë', 'Baked pasta', 6.00],
+          ['Shpageti Aglio Olio', 'Spaghetti Aglio e Olio', 4.00],
+          ['Shpageti Bolognese', 'Spaghetti Bolognese', 5.00],
+          ['Shpageti me fruta deti', 'Seafood spaghetti', 8.50],
+          ['Shpageti me vongole', 'Spaghetti alle vongole', 7.00],
+          ['Tagliatelle me karkaleca', 'Tagliatelle with shrimp', 8.50],
+          ['Tagliatelle me biftek', 'Tagliatelle with steak', 8.00],
+          ['Linguine me krem tartufi', 'Linguine with truffle cream', 7.50],
+          ['Linguine me karkaleca', 'Linguine with shrimp', 9.00],
+        ],
+      },
+      {
+        title: { sq: 'Rizoto', en: 'Risotto' },
+        items: [
+          ['Rizoto me perime', 'Vegetable risotto', 6.00],
+          ['Rizoto me mish pule', 'Chicken risotto', 6.00],
+          ['Rizoto me mish viçi', 'Beef risotto', 7.00],
+          ['Rizoto me copëza peshku mix', 'Mixed seafood risotto', 8.00],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'pizza', label: { sq: 'Pizza & Sandwich', en: 'Pizza & Sandwiches' },
+    groups: [
+      {
+        title: { sq: 'Pizza', en: 'Pizza' },
+        items: [
+          ['Pizza Margherita', 'Pizza Margherita', 5.00],
+          ['Pizza Tuna', 'Tuna pizza', 7.00],
+          ['Pizza me proshutë të tymosur', 'Smoked ham pizza', 8.00],
+          ['Pizza me mish të bardhë', 'Chicken pizza', 6.50],
+          ['Pizza Prosciutto', 'Prosciutto pizza', 7.50],
+          ["Pizza PANIER D'Or", "PANIER D'Or Pizza", 9.00],
+          ['Pizza me karkaleca', 'Shrimp pizza', 9.00],
+          ['Pizza Salmon', 'Salmon pizza', 8.50],
+          ['Pizza Pepperoni', 'Pepperoni pizza', 7.00],
+          ['Pizza Burrata', 'Burrata pizza', 8.00],
+        ],
+      },
+      {
+        title: { sq: 'Sandwich', en: 'Sandwiches' },
+        items: [
+          ['Sandwich viçi', 'Beef sandwich', 4.00],
+          ['Sandwich pule', 'Chicken sandwich', 3.50],
+          ['Sandwich me salmon të tymosur', 'Smoked salmon sandwich', 6.00],
+          ['Sandwich tuna', 'Tuna sandwich', 4.00],
+          ['Sandwich mozzarella', 'Mozzarella sandwich', 4.00],
+          ['Tortilla viçi', 'Beef tortilla wrap', 4.00],
+          ['Tortilla pule', 'Chicken tortilla wrap', 3.50],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'mish', label: { sq: 'Mishërat', en: 'Meat' },
+    groups: [
+      {
+        title: { sq: 'Mishërat', en: 'Meat dishes' },
+        items: [
+          ['Meze e nxehtë', 'Hot mezze platter', 10.00],
+          ['Biftek natyral në skarë', 'Grilled steak', 18.50],
+          ["Biftek PANIER D'Or", "PANIER D'Or Steak", 19.00],
+          ['Biftek në tavë', 'Steak in a clay pot', 19.50],
+          ['Ramstek natyral', 'Rump steak', 13.50],
+          ['Ramstek me kërpudha', 'Rump steak with mushrooms', 14.50],
+          ['Tagliata', 'Tagliata', 17.50],
+          ['File viçi', 'Beef fillet', 8.50],
+          ['File pule', 'Chicken fillet', 7.00],
+          ['Mish viçi në furrë', 'Oven-baked beef', 9.50],
+          ['Brinjë viçi të tymosura', 'Smoked beef ribs', 14.50],
+          ['File viçi me mozzarella', 'Beef fillet with mozzarella', 15.00],
+          ['File pule me mozzarella', 'Chicken fillet with mozzarella', 9.00],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'peshk', label: { sq: 'Peshk', en: 'Fish' },
+    groups: [
+      {
+        title: { sq: 'Peshk & fruta deti', en: 'Fish & seafood' },
+        items: [
+          ['Salmon', 'Salmon', 14.00],
+          ['Fileto peshku mix', 'Mixed fish fillets', 14.50],
+          ["Karkaleca PANIER D'Or", "PANIER D'Or Shrimp", 13.50],
+          ['Karkaleca në skarë', 'Grilled shrimp', 12.50],
+          ['Karkaleca në tavë', 'Shrimp in a clay pot', 14.50],
+          ['Levrek', 'Sea bass', 11.00],
+          ['Koc', 'Sea bream', 11.00],
+          ['Tuna e freskët', 'Fresh tuna', 15.00],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'desert', label: { sq: 'Ëmbëlsirat', en: 'Desserts' },
+    groups: [
+      {
+        title: { sq: 'Ëmbëlsirat', en: 'Desserts' },
+        items: [
+          ['Sufle çokollate', 'Chocolate soufflé', 3.00],
+          ['Tiramisu', 'Tiramisu', 2.50],
+          ['Panna cotta', 'Panna cotta', 3.00],
+          ['Parfe me bajame', 'Almond parfait', 3.00],
+          ['Crème brûlée', 'Crème brûlée', 4.00],
+        ],
+      },
+    ],
+  },
+];
+
+const menuTabs = document.getElementById('menuTabs');
+const menuPanels = document.getElementById('menuPanels');
+let activeMenuTab = menuData[0].id;
+const price = n => n.toFixed(2) + ' €';
+
+function renderMenu(lang) {
+  const L = lang === 'en' ? 'en' : 'sq';
+  menuTabs.innerHTML = menuData.map(cat =>
+    `<button class="menu__tab${cat.id === activeMenuTab ? ' is-active' : ''}" data-tab="${cat.id}" role="tab"
+      aria-selected="${cat.id === activeMenuTab}">${cat.label[L]}</button>`
+  ).join('');
+  menuPanels.innerHTML = menuData.map(cat => `
+    <div class="menu__panel${cat.id === activeMenuTab ? ' is-active' : ''}" data-panel="${cat.id}" role="tabpanel">
+      ${cat.groups.map(g => `
+        <div class="menu-group">
+          <h3 class="menu-group__title">${g.title[L]}</h3>
+          ${g.note ? `<p class="menu-group__note">${g.note[L]}</p>` : ''}
+          <div class="menu-group__items">
+            ${g.items.map(([sq, en, p, dSq, dEn]) => `
+              <div class="menu-item">
+                <div class="menu-item__row">
+                  <h4>${L === 'en' ? en : sq}</h4><span class="menu-item__dots"></span><span class="menu-item__price">${price(p)}</span>
+                </div>
+                ${(L === 'en' ? dEn : dSq) ? `<p>${L === 'en' ? dEn : dSq}</p>` : ''}
+              </div>`).join('')}
+          </div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+menuTabs.addEventListener('click', e => {
+  const tab = e.target.closest('.menu__tab');
+  if (!tab) return;
+  activeMenuTab = tab.dataset.tab;
+  menuTabs.querySelectorAll('.menu__tab').forEach(t => {
+    const on = t === tab;
+    t.classList.toggle('is-active', on);
+    t.setAttribute('aria-selected', on);
+  });
+  menuPanels.querySelectorAll('.menu__panel').forEach(p =>
+    p.classList.toggle('is-active', p.dataset.panel === activeMenuTab)
+  );
+  tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+});
+
+setLang(savedLang);

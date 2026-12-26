@@ -162,12 +162,8 @@
   </section>
 
   <!-- ============ MENYJA ============
-       Menyja do të shtohet më vonë.
-       Për të shtuar artikuj, zëvendësoni bllokun "menu__soon" brenda çdo paneli me:
-         <div class="menu-item">
-           <div class="menu-item__row"><h4>Emri i pjatës</h4><span class="menu-item__dots"></span><span class="menu-item__price">0.00 €</span></div>
-           <p>Përshkrimi i shkurtër i pjatës</p>
-         </div>
+       Pjatat dhe çmimet ndryshohen në script.js, te "menuData".
+       (Dishes and prices are edited in script.js, in "menuData".)
   -->
   <section class="menu section" id="menyja">
     <div class="container">
@@ -176,31 +172,9 @@
         <h2 class="section__title reveal" data-i18n-html="menu.title">Menyja <em>jonë</em></h2>
       </div>
 
-      <div class="menu__tabs reveal" role="tablist">
-        <button class="menu__tab is-active" data-tab="mengjesi" role="tab" data-i18n="menu.t1">Mëngjesi</button>
-        <button class="menu__tab" data-tab="antipasta" role="tab" data-i18n="menu.t2">Antipasta</button>
-        <button class="menu__tab" data-tab="kryesore" role="tab" data-i18n="menu.t3">Pjatat kryesore</button>
-        <button class="menu__tab" data-tab="embelsirat" role="tab" data-i18n="menu.t4">Ëmbëlsirat</button>
-        <button class="menu__tab" data-tab="pijet" role="tab" data-i18n="menu.t5">Pijet &amp; Koktejet</button>
-      </div>
-
-      <div class="menu__panels reveal">
-        <div class="menu__panel is-active" data-panel="mengjesi">
-          <div class="menu__soon"><img src="img/logo.png" alt="" aria-hidden="true"><h3 data-i18n="menu.soon">Së shpejti</h3><p data-i18n="menu.soonP">Menyja e plotë po përgatitet me kujdes dhe do të publikohet këtu së shpejti.</p></div>
-        </div>
-        <div class="menu__panel" data-panel="antipasta">
-          <div class="menu__soon"><img src="img/logo.png" alt="" aria-hidden="true"><h3 data-i18n="menu.soon">Së shpejti</h3><p data-i18n="menu.soonP">Menyja e plotë po përgatitet me kujdes dhe do të publikohet këtu së shpejti.</p></div>
-        </div>
-        <div class="menu__panel" data-panel="kryesore">
-          <div class="menu__soon"><img src="img/logo.png" alt="" aria-hidden="true"><h3 data-i18n="menu.soon">Së shpejti</h3><p data-i18n="menu.soonP">Menyja e plotë po përgatitet me kujdes dhe do të publikohet këtu së shpejti.</p></div>
-        </div>
-        <div class="menu__panel" data-panel="embelsirat">
-          <div class="menu__soon"><img src="img/logo.png" alt="" aria-hidden="true"><h3 data-i18n="menu.soon">Së shpejti</h3><p data-i18n="menu.soonP">Menyja e plotë po përgatitet me kujdes dhe do të publikohet këtu së shpejti.</p></div>
-        </div>
-        <div class="menu__panel" data-panel="pijet">
-          <div class="menu__soon"><img src="img/logo.png" alt="" aria-hidden="true"><h3 data-i18n="menu.soon">Së shpejti</h3><p data-i18n="menu.soonP">Menyja e plotë po përgatitet me kujdes dhe do të publikohet këtu së shpejti.</p></div>
-        </div>
-      </div>
+      <!-- Tabs and dishes are generated from "menuData" in script.js -->
+      <div class="menu__tabs reveal" id="menuTabs" role="tablist"></div>
+      <div class="menu__panels reveal" id="menuPanels"></div>
     </div>
   </section>
 
