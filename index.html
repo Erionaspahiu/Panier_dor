@@ -180,9 +180,8 @@
   </section>
 
   <!-- ============ VENDNDODHJA ============
-       PËR TË NDRYSHUAR VENDNDODHJEN: zëvendësoni "Panier+D'Or" në dy linqet më poshtë
-       (iframe src dhe butoni "Merr udhëzimet") me adresën e saktë,
-       p.sh. "Rruga+Nënë+Tereza+10,+Prishtinë". Gjithashtu përditësoni tekstin e adresës.
+       Vendndodhja e saktë në Google Maps: 42.375378, 21.1489314
+       Butoni "Merr udhëzimet" hap faqen e Panier d'Or në Google Maps.
   -->
   <section class="location section section--dark" id="vendndodhja">
     <div class="container location__grid">
@@ -191,18 +190,24 @@
         <h2 class="section__title reveal" data-i18n-html="loc.title">Na <em>vizitoni</em></h2>
         <div class="info-block reveal">
           <h4 data-i18n="loc.addr">Adresa</h4>
-          <p id="address">Panier D'Or</p>
+          <p id="address"><a href="https://maps.app.goo.gl/nmCnFJSq8ERNYZp68" target="_blank" rel="noopener">Panier d'Or · <span data-i18n="loc.city">Ferizaj, Kosovë</span></a></p>
         </div>
-        <div class="info-block reveal">
-          <h4 data-i18n="loc.res">Rezervime</h4>
-          <p data-i18n="loc.resP">Ju mirëpresim çdo ditë — për rezervime na kontaktoni ose na vizitoni drejtpërdrejt.</p>
+        <div class="info-block info-block--contact reveal">
+          <div>
+            <h4 data-i18n="loc.res">Rezervime</h4>
+            <a class="contact-link" href="tel:+38349900018">049 900 018</a>
+          </div>
+          <div>
+            <h4>WhatsApp</h4>
+            <a class="contact-link" href="https://wa.me/38349925555" target="_blank" rel="noopener">049 925 555</a>
+          </div>
         </div>
         <a class="btn reveal" target="_blank" rel="noopener" data-i18n="loc.btn"
-           href="https://www.google.com/maps/search/?api=1&query=Panier+D'Or">Merr udhëzimet</a>
+           href="https://maps.app.goo.gl/nmCnFJSq8ERNYZp68">Merr udhëzimet</a>
       </div>
       <div class="location__map reveal">
         <iframe title="Map — Panier D'Or"
-          src="https://maps.google.com/maps?q=Panier+D'Or&z=16&output=embed"
+          src="https://maps.google.com/maps?q=42.375378,21.1489314&z=17&output=embed"
           loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </div>
@@ -219,6 +224,11 @@
         <a href="#menyja" data-i18n="nav.menu">Menyja</a>
         <a href="#vendndodhja" data-i18n="nav.location">Vendndodhja</a>
       </nav>
+      <p class="footer__contact">
+        <a href="tel:+38349900018"><span data-i18n="loc.res">Rezervime</span>: 049 900 018</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://wa.me/38349925555" target="_blank" rel="noopener">WhatsApp: 049 925 555</a>
+      </p>
       <p class="footer__copy">© <span id="year">2026</span> Panier D'Or. <span data-i18n="footer.rights">Të gjitha të drejtat e rezervuara.</span></p>
     </div>
   </footer>
