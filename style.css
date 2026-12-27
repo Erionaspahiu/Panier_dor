@@ -345,6 +345,12 @@ figure { margin: 0; }
     background: rgba(14,13,11,.97); opacity: 0; pointer-events: none; transition: opacity .4s var(--ease);
   }
   .nav__links a { font-family: var(--serif); font-size: 32px; letter-spacing: .02em; text-transform: none; }  .nav.is-open .nav__links { opacity: 1; pointer-events: auto; }
+  /* backdrop-filter would trap the fixed full-screen menu inside the nav bar,
+     leaving the links over the page photos, so use a solid bar instead */
+  .nav.is-scrolled, .nav.is-open {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: rgba(14, 13, 11, .97);
+  }
 
   .about__grid, .location__grid { grid-template-columns: 1fr; }
   .about__images { max-width: 540px; margin: 0 auto; width: 100%; }
